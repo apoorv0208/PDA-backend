@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+# Add these lines to your .gitignore
+.env
+application-local.properties
