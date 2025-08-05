@@ -10,10 +10,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 @SpringBootApplication
 @EnableJpaRepositories(basePackages = "com.example.demo")
-public class BackendApplication {
-
-	public static void main(String[] args) {
+public class BackendApplication 
+{
+	public static void main(String[] args) 
+	{
 		SpringApplication.run(BackendApplication.class, args);
-		System.out.println("hello this is my backend now");
+		System.out.println("PDA website running");
 	}
 }

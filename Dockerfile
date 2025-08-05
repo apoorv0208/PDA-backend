@@ -1,13 +1,16 @@
-FROM maven:3.8.6-openjdk-17 as build
+FROM maven:3.8.4-openjdk-17 as build
 WORKDIR /app
-COPY . .
+COPY pom.xml .
+RUN mvn dependency:go-offline
+
+COPY src ./src
 RUN mvn clean package -DskipTests
 
 FROM openjdk:17-jdk-slim
 WORKDIR /app
-COPY --from=build /app/target/*.jar app.jar
-COPY --from=build /app/src/main/resources/certs /app/certs
 
-ENV CA_CERT_PATH=/app/certs/ca.pem
+COPY --from=build /app/target/backend-0.0.1-SNAPSHOT.jar .
 
-CMD ["java", "-jar", "app.jar", "--spring.profiles.active=prod"]
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "backend-0.0.1-SNAPSHOT.jar"]

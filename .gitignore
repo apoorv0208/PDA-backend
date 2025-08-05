@@ -31,7 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
-.env
-src/main/resources/certs/
-# Ignore config with secrets
+
 src/main/resources/application.properties
+
+.env
